@@ -1,0 +1,33 @@
+# Figma Agent Memory - Espanso config
+#
+# Espanso is an OS-level text expander, so this trigger fires in ANY app:
+# the Figma web tab AND the Figma desktop (Electron) app.
+#
+# Usage: at the start of an agent chat, type  ;fig  then your request.
+#
+# Two variants below. Ship ONE at a time. See README "Two variants".
+
+matches:
+  # -------------------------------------------------------------------------
+  # Variant A (DEFAULT): inline rules as plain text.
+  # Always works - no published Figma Skill required, and it does not depend
+  # on how Figma's slash-command menu behaves. Edit this list to grow the
+  # agent's memory; every correction you catch goes here.
+  # -------------------------------------------------------------------------
+  - trigger: ";fig"
+    replace: |
+      Before you start, follow these rules for this design:
+      - WCAG AA: 4.5:1 contrast for text, 3:1 for large text and UI
+      - Touch targets at least 44x44px
+      - Name every layer; use design-system components, never detached copies
+      - Every image or icon needs a text alternative
+      - Stick to the 8px spacing grid
+
+  # -------------------------------------------------------------------------
+  # Variant B: invoke a published Figma Skill by slash command.
+  # Only works if Figma binds a LITERAL "/name" in the message text - test
+  # that first (README). If it works, comment out Variant A above and
+  # uncomment this one, then publish skills/follow-ds-guidelines.md.
+  # -------------------------------------------------------------------------
+  # - trigger: ";fig"
+  #   replace: "/follow-ds-guidelines "
